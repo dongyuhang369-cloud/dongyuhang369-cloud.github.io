@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>关于我 - 埃隆·马斯克</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background-color: #f3f3f3;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background-color: #ffffff;
+            padding: 1rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .navbar-brand span:first-child {
+            color: #0066cc;
+        }
+
+        .navbar-brand span:last-child {
+            color: #e63946;
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-link {
+            color: #333;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #0066cc;
+        }
+
+        .profile-intro {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+        }
+
+        .intro-title {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .intro-title::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #e63946;
+            margin: 10px 0 0;
+            border-radius: 2px;
+        }
+
+        .intro-content {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .intro-img {
+            flex: 0 0 200px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .intro-img img {
+            width: 100%;
+            height: auto;
+        }
+
+        .intro-text {
+            flex: 1;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        .intro-text h3 {
+            color: #333;
+            margin: 20px 0 10px;
+        }
+
+        .skills-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #333;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #e63946;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .skills-container {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+        }
+
+        .skill-item {
+            margin-bottom: 25px;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .skill-bar {
+            height: 10px;
+            background-color: #f0f2f5;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            border-radius: 5px;
+            background-color: #165dff;
+        }
+
+        .timeline-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .timeline-container {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            position: relative;
+        }
+
+        .timeline-container::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background-color: #f0f2f5;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 0 40px;
+            margin-bottom: 30px;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-item::after {
+            content: "";
+            position: absolute;
+            top: 10px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #165dff;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd)::after {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: #165dff;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content {
+            background-color: #f9fafb;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .timeline-content h3 {
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .timeline-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .contact-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .contact-container {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            text-align: center;
+        }
+
+        .contact-list {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #666;
+        }
+
+        .contact-item i {
+            color: #165dff;
+            font-size: 1.5rem;
+        }
+
+        footer {
+            background-color: #222;
+            color: #fff;
+            padding: 50px 20px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .footer-brand span:first-child {
+            color: #0066cc;
+        }
+
+        .footer-brand span:last-child {
+            color: #e63946;
+        }
+
+        .footer-desc {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-social a {
+            display: flex;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #333;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: background-color 0.3s;
+        }
+
+        .footer-social a:hover {
+            background-color: #165dff;
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-title::after {
+            content: "";
+            display: block;
+            width: 40px;
+            height: 3px;
+            background-color: #e63946;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #e63946;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .footer-copyright span {
+            color: #e63946;
+        }
+
+        @media (max-width: 768px) {
+            .navbar-menu {
+                gap: 1.5rem;
+            }
+
+            .intro-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .intro-img {
+                flex: 0 0 auto;
+                width: 100%;
+                max-width: 200px;
+                margin: 0 auto;
+            }
+
+            .timeline-container::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                padding: 0 20px 0 50px;
+            }
+
+            .timeline-item::after {
+                left: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .navbar-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="navbar-brand">
+                <span>Code</span><span>Blog</span>
+            </a>
+            <div class="navbar-menu">
+                <a href="./首页.html" class="nav-link">首页</a>
+                <a href="./博客.html" class="nav-link">博客</a>
+                <a href="./作品集.html" class="nav-link">作品集</a>
+                <a href="./关于我.html" class="nav-link">关于我</a>
+                <a href="./文章示例.html" class="nav-link">文章示例</a>
+            </div>
+        </div>
+    </nav>
+    <section class="profile-intro">
+        <h2 class="intro-title">个人详细介绍</h2>
+        <div class="intro-content">
+            <div class="intro-img">
+                <img src="1ae3a85cdcbb4a1cc9ac61b89ca8d857.jpg" alt="埃隆·马斯克">
+            </div>
+            <div class="intro-text">
+                <p>埃隆·马斯克（Elon Musk），1971年6月28日出生于南非比勒陀利亚，是全球知名的企业家、工程师、发明家。</p>
+                <h3>教育背景</h3>
+                <p>1989年进入加拿大皇后大学，次年转入宾夕法尼亚大学沃顿商学院，获得经济学学士学位；后又获得宾夕法尼亚大学物理学学士学位。1995年，马斯克进入斯坦福大学攻读材料科学和应用物理博士学位，但仅入学两天就辍学创业。
+                </p>
+                <h3>职业路径</h3>
+                <p>1995年联合创办Zip2（网络软件公司）；1999年创办X.com（后与Confinity合并为PayPal）；2002年创立SpaceX（太空探索技术公司）；2004年投资并领导特斯拉（Tesla）；2015年创办Neuralink（脑机接口公司）、OpenAI（人工智能研究公司）；2016年创办The
+                    Boring Company（隧道公司）。</p>
+                <h3>兴趣爱好</h3>
+                <p>热爱太空探索、可持续能源技术研发，同时对人工智能、脑科学、科幻文学有浓厚兴趣，业余时间喜欢阅读、编程、参与技术开源社区讨论。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 任务3：技能图表 -->
+    <section class="skills-section">
+        <h2 class="section-title">技能能力展示</h2>
+        <div class="skills-container">
+            <div class="skill-item">
+                <div class="skill-name">
+                    <span>火箭技术（SpaceX）</span>
+                    <span>95%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 95%"></div>
+                </div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-name">
+                    <span>电动汽车技术（Tesla）</span>
+                    <span>90%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 90%"></div>
+                </div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-name">
+                    <span>脑机接口（Neuralink）</span>
+                    <span>80%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 80%"></div>
+                </div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-name">
+                    <span>人工智能（OpenAI）</span>
+                    <span>85%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 85%"></div>
+                </div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-name">
+                    <span>隧道工程（The Boring Company）</span>
+                    <span>70%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 70%"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 任务4：时间轴 -->
+    <section class="timeline-section">
+        <h2 class="section-title">人生里程碑</h2>
+        <div class="timeline-container">
+            <div class="timeline-item">
+                <div class="timeline-date">1971年</div>
+                <div class="timeline-content">
+                    <h3>出生</h3>
+                    <p>6月28日，出生于南非比勒陀利亚。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">1995年</div>
+                <div class="timeline-content">
+                    <h3>首次创业</h3>
+                    <p>联合创办Zip2公司，提供企业目录与地图服务。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2002年</div>
+                <div class="timeline-content">
+                    <h3>创立SpaceX</h3>
+                    <p>成立太空探索技术公司，目标是降低太空运输成本、实现火星殖民。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2004年</div>
+                <div class="timeline-content">
+                    <h3>加入特斯拉</h3>
+                    <p>投资并担任特斯拉CEO，推动电动汽车产业化。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2015年</div>
+                <div class="timeline-content">
+                    <h3>创办Neuralink</h3>
+                    <p>成立脑机接口公司，研究人脑与计算机的直接连接技术。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2020年</div>
+                <div class="timeline-content">
+                    <h3>SpaceX载人航天</h3>
+                    <p>首次用猎鹰9号火箭将NASA宇航员送入国际空间站，实现商业载人航天。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 任务5：联系方式 -->
+    <section class="contact-section">
+        <h2 class="section-title">联系方式</h2>
+        <div class="contact-container">
+            <p>欢迎通过以下方式与我取得联系</p>
+            <div class="contact-list">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>elon.musk@spacex.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-twitter"></i>
+                    <span>@elonmusk</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-github"></i>
+                    <span>github.com/elonmusk</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-linkedin"></i>
+                    <span>linkedin.com/in/elonmusk</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 任务6：页脚（全局共用） -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3 class="footer-brand">
+                    <span>Code</span><span>Blog</span>
+                </h3>
+                <p class="footer-desc">
+                    CodeBlog是专注于科技前沿与创业思维的个人博客，分享埃隆·马斯克相关的技术动态、行业见解与未来构想。
+                </p>
+                <div class="footer-social">
+                    <a href="https://github.com/elonmusk" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://weibo.com/elonmusk" target="_blank"><i class="fab fa-weibo"></i></a>
+                    <a href="https://twitter.com/elonmusk" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="https://linkedin.com/in/elonmusk" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://youtube.com/elonmusk" target="_blank"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links-wrap">
+                <h4 class="footer-title">快速导航</h4>
+                <ul class="footer-links">
+                    <li><a href="./首页.html">首页</a></li>
+                    <li><a href="./博客.html">博客</a></li>
+                    <li><a href="./作品集.html">作品集</a></li>
+                    <li><a href="./关于我.html">关于我</a></li>
+                    <li><a href="./文章示例.html">文章示例</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-wrap">
+                <h4 class="footer-title">相关资源</h4>
+                <ul class="footer-links">
+                    <li><a href="https://www.tesla.com" target="_blank">特斯拉官网</a></li>
+                    <li><a href="https://www.spacex.com" target="_blank">SpaceX官网</a></li>
+                    <li><a href="https://neuralink.com" target="_blank">Neuralink官网</a></li>
+                    <li><a href="https://www.solarcity.com" target="_blank">SolarCity官网</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>© 2026 CodeBlog 版权所有 | 网站备案号：<span>粤ICP备12345678号</span></p>
+        </div>
+    </footer>
+</body>
+
+</html>

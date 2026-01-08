@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeBlog - 所有文章</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background-color: #f3f3f3;
+            min-height: 100vh;
+        }
+
+
+        .navbar {
+            background-color: #ffffff;
+            padding: 1rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .navbar-brand span:first-child {
+            color: #0066cc;
+        }
+
+        .navbar-brand span:last-child {
+            color: #e63946;
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-link {
+            color: #333;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #0066cc;
+        }
+
+
+        .page-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 30px;
+        }
+
+        .main-content {
+            flex: 3;
+        }
+
+        .sidebar {
+            flex: 1;
+        }
+
+
+        .page-header {
+            background-color: #fff;
+            padding: 25px 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .page-desc {
+            font-size: 1rem;
+            color: #666;
+        }
+
+
+        .filter-section {
+            background-color: #fff;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .filter-label {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .filter-select {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            min-width: 150px;
+        }
+
+        .filter-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag-btn {
+            padding: 6px 12px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            background-color: #f8f9fa;
+            color: #333;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tag-btn.active,
+        .tag-btn:hover {
+            background-color: #0066cc;
+            color: #fff;
+            border-color: #0066cc;
+        }
+
+
+        .article-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .article-item {
+            background-color: #fff;
+            padding: 25px 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .article-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .article-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .article-title {
+            font-size: 1.5rem;
+            color: #333;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .article-title:hover {
+            color: #0066cc;
+        }
+
+        .article-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        .article-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .article-excerpt {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .article-categories {
+            display: flex;
+            gap: 10px;
+        }
+
+        .category-tag {
+            padding: 4px 10px;
+            background-color: #f0f2f5;
+            color: #0066cc;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            text-decoration: none;
+        }
+
+
+        .pagination {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .page-btn {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background-color: #fff;
+            color: #333;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .page-btn.active,
+        .page-btn:hover {
+            background-color: #0066cc;
+            color: #fff;
+            border-color: #0066cc;
+        }
+
+
+        .sidebar-widget {
+            background-color: #fff;
+            padding: 25px 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .widget-title {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        .hot-articles {
+            list-style: none;
+        }
+
+        .hot-article-item {
+            margin-bottom: 15px;
+        }
+
+        .hot-article-link {
+            color: #333;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .hot-article-link:hover {
+            color: #0066cc;
+        }
+
+        .category-stats {
+            list-style: none;
+        }
+
+        .category-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .category-name {
+            color: #333;
+            text-decoration: none;
+        }
+
+        .category-count {
+            color: #999;
+        }
+
+        footer {
+            background-color: #222;
+            color: #fff;
+            padding: 50px 20px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .footer-brand span:first-child {
+            color: #0066cc;
+        }
+
+        .footer-brand span:last-child {
+            color: #e63946;
+        }
+
+        .footer-desc {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-social a {
+            display: flex;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #333;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: background-color 0.3s;
+        }
+
+        .footer-social a:hover {
+            background-color: #165dff;
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-title::after {
+            content: "";
+            display: block;
+            width: 40px;
+            height: 3px;
+            background-color: #e63946;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #e63946;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .footer-copyright span {
+            color: #e63946;
+        }
+
+
+        @media (max-width: 768px) {
+            .page-container {
+                flex-direction: column;
+            }
+
+            .navbar-menu {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .navbar-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .filter-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="navbar-brand">
+                <span>Code</span><span>Blog</span>
+            </a>
+            <div class="navbar-menu">
+                <a href="./首页.html" class="nav-link">首页</a>
+                <a href="./博客.html" class="nav-link active">博客</a>
+                <a href="./作品集.html" class="nav-link">作品集</a>
+                <a href="./关于我.html" class="nav-link">关于我</a>
+                <a href="./文章示例.html" class="nav-link">文章示例</a>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="page-container">
+
+        <div class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">所有文章</h1>
+                <p class="page-desc">记录思想的轨迹，分享技术与感悟</p>
+            </div>
+
+            <div class="filter-section">
+                <span class="filter-label">分类筛选：</span>
+                <select class="filter-select" id="category-filter">
+                    <option value="all">全部分类</option>
+                    <option value="frontend">前端</option>
+                    <option value="essay">随笔</option>
+                    <option value="technology">技术</option>
+                </select>
+
+                <span class="filter-label">标签筛选：</span>
+                <div class="filter-tags">
+                    <button class="tag-btn active">全部标签</button>
+                    <button class="tag-btn">特斯拉</button>
+                    <button class="tag-btn">SpaceX</button>
+                    <button class="tag-btn">脑机接口</button>
+                    <button class="tag-btn">电池技术</button>
+                </div>
+            </div>
+            <div class="article-list">
+
+                <div class="article-item">
+                    <div class="article-header">
+                        <a href="blog-detail.html" class="article-title">特斯拉Optimus机器人的未来发展</a>
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar-alt"></i> 2026-01-01</span>
+                            <span><i class="far fa-eye"></i> 1286</span>
+                            <span><i class="far fa-comment"></i> 23</span>
+                        </div>
+                    </div>
+                    <p class="article-excerpt">Optimus人形机器人将成为特斯拉未来核心业务之一，它不仅能替代人类完成危险工作，还将重塑制造业的生产模式，甚至进入家庭场景提供服务...
+                    </p>
+                    <div class="article-categories">
+                        <a href="#" class="category-tag">技术</a>
+                    </div>
+                </div>
+
+                <div class="article-item">
+                    <div class="article-header">
+                        <a href="blog-detail.html" class="article-title">SpaceX星舰的星际探索计划</a>
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar-alt"></i> 2025-12-20</span>
+                            <span><i class="far fa-eye"></i> 2541</span>
+                            <span><i class="far fa-comment"></i> 56</span>
+                        </div>
+                    </div>
+                    <p class="article-excerpt">星舰作为可重复使用的超重型火箭，目标是实现火星殖民，目前已经完成多次试飞，技术迭代速度持续加快，预计2030年前实现首次载人火星任务...</p>
+                    <div class="article-categories">
+                        <a href="#" class="category-tag">技术</a>
+                    </div>
+                </div>
+
+                <div class="article-item">
+                    <div class="article-header">
+                        <a href="blog-detail.html" class="article-title">Neuralink脑机接口的医疗应用</a>
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar-alt"></i> 2025-11-15</span>
+                            <span><i class="far fa-eye"></i> 1872</span>
+                            <span><i class="far fa-comment"></i> 38</span>
+                        </div>
+                    </div>
+                    <p class="article-excerpt">
+                        Neuralink的脑机接口技术已经实现了猴子用意念操控电子设备，未来将用于治疗渐冻症、帕金森等神经系统疾病，甚至实现人类意识与AI的直接交互...</p>
+                    <div class="article-categories">
+                        <a href="#" class="category-tag">技术</a>
+                    </div>
+                </div>
+
+                <div class="article-item">
+                    <div class="article-header">
+                        <a href="blog-detail.html" class="article-title">特斯拉4680电池的技术突破</a>
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar-alt"></i> 2025-10-08</span>
+                            <span><i class="far fa-eye"></i> 1429</span>
+                            <span><i class="far fa-comment"></i> 19</span>
+                        </div>
+                    </div>
+                    <p class="article-excerpt">4680电池在能量密度和生产成本上实现双重突破，将大幅提升电动车续航里程，同时降低整车制造成本，加速新能源汽车的普及...</p>
+                    <div class="article-categories">
+                        <a href="#" class="category-tag">技术</a>
+                    </div>
+                </div>
+
+                <div class="article-item">
+                    <div class="article-header">
+                        <a href="blog-detail.html" class="article-title">我的创业思考：从PayPal到多星球物种</a>
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar-alt"></i> 2025-09-22</span>
+                            <span><i class="far fa-eye"></i> 3105</span>
+                            <span><i class="far fa-comment"></i> 72</span>
+                        </div>
+                    </div>
+                    <p class="article-excerpt">创业的核心是解决真正有价值的问题，从支付工具到太空探索，每一次选择都是基于“提升人类文明上限”的目标，过程中的挫折都是必要的试错...</p>
+                    <div class="article-categories">
+                        <a href="#" class="category-tag">随笔</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pagination">
+                <button class="page-btn">上一页</button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">下一页</button>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <div class="sidebar-widget">
+                <h3 class="widget-title">热门文章</h3>
+                <ul class="hot-articles">
+                    <li class="hot-article-item">
+                        <a href="#" class="hot-article-link">我的创业思考：从PayPal到多星球物种</a>
+                    </li>
+                    <li class="hot-article-item">
+                        <a href="#" class="hot-article-link">SpaceX星舰的星际探索计划</a>
+                    </li>
+                    <li class="hot-article-item">
+                        <a href="#" class="hot-article-link">Neuralink脑机接口的医疗应用</a>
+                    </li>
+                    <li class="hot-article-item">
+                        <a href="#" class="hot-article-link">特斯拉Optimus机器人的未来发展</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="sidebar-widget">
+                <h3 class="widget-title">分类统计</h3>
+                <ul class="category-stats">
+                    <li class="category-item">
+                        <a href="#" class="category-name">技术</a>
+                        <span class="category-count">4篇</span>
+                    </li>
+                    <li class="category-item">
+                        <a href="#" class="category-name">随笔</a>
+                        <span class="category-count">1篇</span>
+                    </li>
+                    <li class="category-item">
+                        <a href="#" class="category-name">前端</a>
+                        <span class="category-count">0篇</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3 class="footer-brand">
+                    <span>Code</span><span>Blog</span>
+                </h3>
+                <p class="footer-desc">
+                    CodeBlog是专注于科技前沿与创业思维的个人博客，分享埃隆·马斯克相关的技术动态、行业见解与未来构想。
+                </p>
+                <div class="footer-social">
+                    <a href="https://github.com/elonmusk" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://weibo.com/elonmusk" target="_blank"><i class="fab fa-weibo"></i></a>
+                    <a href="https://twitter.com/elonmusk" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="https://linkedin.com/in/elonmusk" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://youtube.com/elonmusk" target="_blank"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links-wrap">
+                <h4 class="footer-title">快速导航</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="blog-list.html">博客</a></li>
+                    <li><a href="#">作品集</a></li>
+                    <li><a href="#">关于我</a></li>
+                    <li><a href="#">文章示例</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-wrap">
+                <h4 class="footer-title">相关资源</h4>
+                <ul class="footer-links">
+                    <li><a href="https://www.tesla.com" target="_blank">特斯拉官网</a></li>
+                    <li><a href="https://www.spacex.com" target="_blank">SpaceX官网</a></li>
+                    <li><a href="https://neuralink.com" target="_blank">Neuralink官网</a></li>
+                    <li><a href="https://www.solarcity.com" target="_blank">SolarCity官网</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>© 2026 CodeBlog 版权所有 | 网站备案号：<span>粤ICP备12345678号</span></p>
+        </div>
+    </footer>
+</body>
+
+</html>

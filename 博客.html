@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SpaceX星舰的星际探索计划 - CodeBlog</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background-color: #f3f3f3;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background-color: #ffffff;
+            padding: 1rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .navbar-brand span:first-child {
+            color: #0066cc;
+        }
+
+        .navbar-brand span:last-child {
+            color: #e63946;
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-link {
+            color: #333;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #0066cc;
+        }
+
+        .blog-detail-section {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .article-detail-container {
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+
+        .article-detail-title {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .article-detail-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            color: #666;
+            font-size: 0.95rem;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f0f2f5;
+            margin-bottom: 30px;
+        }
+
+        .article-content {
+            color: #333;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .article-content p {
+            margin-bottom: 20px;
+        }
+
+        .article-content h3 {
+            font-size: 1.5rem;
+            margin: 30px 0 15px;
+            color: #222;
+        }
+
+        .article-content h4 {
+            font-size: 1.3rem;
+            margin: 25px 0 12px;
+            color: #222;
+        }
+
+        .article-content ul,
+        .article-content ol {
+            margin: 15px 0 25px 25px;
+            padding-left: 10px;
+        }
+
+        .article-content li {
+            margin-bottom: 10px;
+        }
+
+        .article-content blockquote {
+            border-left: 4px solid #165dff;
+            padding: 15px 20px;
+            background-color: #f8f9fa;
+            margin: 20px 0;
+            color: #555;
+        }
+
+        .article-content img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .article-content pre {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .article-content code {
+            font-family: "Consolas", "Monaco", monospace;
+            font-size: 0.95rem;
+        }
+
+        .article-nav {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 0;
+            border-top: 1px solid #f0f2f5;
+            border-bottom: 1px solid #f0f2f5;
+            margin: 40px 0;
+        }
+
+        .article-nav a {
+            color: #165dff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
+        }
+
+        .article-nav a:hover {
+            color: #0040c9;
+            text-decoration: underline;
+        }
+
+        .prev-article {
+            text-align: left;
+        }
+
+        .next-article {
+            text-align: right;
+        }
+
+        .share-section {
+            margin: 30px 0;
+        }
+
+        .share-title {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 15px;
+            border-radius: 6px;
+            color: #fff;
+            text-decoration: none;
+            gap: 5px;
+            transition: opacity 0.3s;
+        }
+
+        .share-btn:hover {
+            opacity: 0.9;
+        }
+
+        .share-weibo {
+            background-color: #e6162d;
+        }
+
+        .share-wechat {
+            background-color: #07c160;
+        }
+
+        .share-twitter {
+            background-color: #1da1f2;
+        }
+
+        .share-linkedin {
+            background-color: #0077b5;
+        }
+
+        .related-articles {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid #f0f2f5;
+        }
+
+        .related-articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .related-article-card {
+            background-color: #f0f2f5;
+            border-radius: 8px;
+            padding: 15px;
+            transition: transform 0.3s;
+        }
+
+        .related-article-card:hover {
+            transform: translateY(-3px);
+            background-color: #e8f0fe;
+        }
+
+        .related-article-card a {
+            text-decoration: none;
+            color: #333;
+            transition: color 0.3s;
+        }
+
+        .related-article-card a:hover {
+            color: #0066cc;
+        }
+
+        .comment-section {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid #f0f2f5;
+        }
+
+        .comment-item {
+            background-color: #f0f2f5;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .comment-form {
+            margin-top: 30px;
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            resize: vertical;
+            min-height: 120px;
+            margin-bottom: 0;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .comment-form button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            background-color: #165dff;
+            color: #fff;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-size: 1rem;
+        }
+
+        .comment-form button:hover {
+            background-color: #0040c9;
+        }
+
+        footer {
+            background-color: #222;
+            color: #fff;
+            padding: 50px 20px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .footer-brand span:first-child {
+            color: #0066cc;
+        }
+
+        .footer-brand span:last-child {
+            color: #e63946;
+        }
+
+        .footer-desc {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-social a {
+            display: flex;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #333;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: background-color 0.3s;
+        }
+
+        .footer-social a:hover {
+            background-color: #165dff;
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-title::after {
+            content: "";
+            display: block;
+            width: 40px;
+            height: 3px;
+            background-color: #e63946;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #e63946;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .footer-copyright span {
+            color: #e63946;
+        }
+
+        @media (max-width: 768px) {
+            .article-detail-title {
+                font-size: 1.8rem;
+            }
+
+            .article-nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .next-article {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .navbar-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .related-articles-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="navbar-brand">
+                <span>Code</span><span>Blog</span>
+            </a>
+            <div class="navbar-menu">
+                <a href="./首页.html" class="nav-link">首页</a>
+                <a href="./博客.html" class="nav-link">博客</a>
+                <a href="./作品集.html" class="nav-link">作品集</a>
+                <a href="./关于我.html" class="nav-link">关于我</a>
+                <a href="./文章示例.html" class="nav-link">文章示例</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="blog-detail-section">
+        <div class="article-detail-container">
+            <div class="article-header">
+                <h1 class="article-detail-title">SpaceX星舰的星际探索计划</h1>
+                <div class="article-detail-meta">
+                    <span><i class="far fa-calendar-alt" style="margin-right: 5px;"></i>
+                        发布日期：2025-12-20</span>
+                    <span><i class="fas fa-sync-alt" style="margin-right: 5px;"></i>
+                        更新时间：2025-12-25</span>
+                    <span><i class="fas fa-folder-open" style="margin-right: 5px;"></i> 分类：太空探索</span>
+                    <span><i class="fas fa-tags" style="margin-right: 5px;"></i> 标签：星舰、火星殖民、火箭技术</span>
+                    <span><i class="fas fa-eye" style="margin-right: 5px;"></i> 阅读量：2567</span>
+                    <span><i class="fas fa-comment" style="margin-right: 5px;"></i> 评论数：45</span>
+                </div>
+            </div>
+
+            <div class="article-content">
+                <p>SpaceX星舰（Starship）是一款由太空探索技术公司开发的超重型可重复使用运载火箭系统，其核心目标是实现人类的星际旅行与多星球殖民，尤其是火星定居计划。</p>
+
+                <blockquote>
+                    马斯克曾公开表示："星舰的最终目标是让人类成为多星球物种，火星将成为人类的备份计划。"
+                </blockquote>
+
+                <p>星舰系统由两部分组成：第一级“超重型助推器”（Super
+                    Heavy）和第二级“星舰”（Starship）。整个系统采用不锈钢材料制造，大幅降低了制造成本，同时具备出色的耐高温性能，支持多次重复使用（目标是100次以上的飞行循环）。
+                </p>
+
+                <h3>试飞进展</h3>
+                <p>截至2025年底，星舰已完成12次试飞任务，其中第9次试飞实现了超重型助推器的成功回收，第11次试飞完成了星舰的近地轨道飞行与溅落回收。目前SpaceX正在优化星舰的载荷适配能力，目标是在2027年实现首次载人环月飞行任务。
+                </p>
+
+                <img src="https://picsum.photos/id/1050/800/400" alt="SpaceX星舰试飞图">
+
+                <p>星舰的试飞过程中，SpaceX采用了“快速迭代”的研发策略，每次试飞都会暴露新的问题，随后快速改进设计——这种模式让星舰的技术成熟速度远超传统航天项目。</p>
+
+                <h3>火星殖民规划</h3>
+                <p>马斯克提出的火星殖民计划分为三个阶段：</p>
+                <ol>
+                    <li>前期基础设施部署：通过无人星舰向火星运送发电设备、生命维持系统等物资</li>
+                    <li>首批定居者登陆：预计2030年前送约100名宇航员前往火星建立基地</li>
+                    <li>火星城市建设：21世纪末建立能容纳百万人口的火星城市</li>
+                </ol>
+
+                <p>为了实现这一目标，SpaceX正在研发火星原位资源利用（ISRU）技术，包括从火星大气中提取氧气、从火星土壤中提取水和燃料，这将大幅降低地球补给的成本，让火星定居成为可能。
+                </p>
+
+                <h3>技术创新与挑战</h3>
+                <h4>核心技术参数</h4>
+                <ul>
+                    <li>高度：120米（含超重型助推器）</li>
+                    <li>直径：9米</li>
+                    <li>近地轨道运力：150吨（可回收）/250吨（一次性）</li>
+                    <li>发动机数量：33台猛禽发动机（助推器）+ 6台猛禽发动机（星舰）</li>
+                </ul>
+
+                <h4>猛禽发动机控制代码示例</h4>
+                <pre><code class="language-python">
+# 猛禽发动机推力控制伪代码
+def adjust_thrust(target_thrust, current_thrust, chamber_pressure):
+    """
+    调整猛禽发动机推力
+    :param target_thrust: 目标推力(kN)
+    :param current_thrust: 当前推力(kN)
+    :param chamber_pressure: 燃烧室压力(MPa)
+    :return: 调整后的推力值
+    """
+    pressure_threshold = 30.0  # 燃烧室压力阈值
+    thrust_error = target_thrust - current_thrust
+    
+    if abs(thrust_error) < 1.0:
+        return current_thrust  # 误差小于1kN，无需调整
+    
+    # 根据燃烧室压力调整燃料供给
+    if chamber_pressure > pressure_threshold:
+        fuel_adjustment = thrust_error * 0.8
+    else:
+        fuel_adjustment = thrust_error * 1.2
+    
+    new_thrust = current_thrust + fuel_adjustment
+    # 限制推力范围
+    return max(0, min(new_thrust, 2300))  # 最大推力2300kN
+                </code></pre>
+
+                <p>星舰的核心创新包括：猛禽发动机（Raptor）的全流量分级燃烧循环技术、不锈钢箭体的低温冷却方案、热分离式级间分离设计等。这些技术让星舰的推重比和运载效率达到了前所未有的高度。
+                </p>
+
+                <p>目前面临的主要挑战包括：超重型助推器的回收稳定性、星舰再入大气层的热防护、长时间深空飞行的生命保障系统等。但马斯克表示，这些技术难题都将在未来5年内逐步解决。</p>
+            </div>
+
+            <div class="article-nav">
+                <a href="blog-detail.html?article=neuralink" class="prev-article">
+                    <i class="fas fa-chevron-left"></i>
+                    <span>上一篇：Neuralink脑机接口的医疗应用</span>
+                </a>
+                <a href="blog-detail.html?article=optimus" class="next-article">
+                    <span>下一篇：特斯拉Optimus机器人的未来发展</span>
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+            </div>
+
+            <div class="share-section">
+                <h4 class="share-title">分享本文到：</h4>
+                <div class="share-buttons">
+                    <a href="https://weibo.com/share" target="_blank" class="share-btn share-weibo">
+                        <i class="fab fa-weibo"></i> 微博
+                    </a>
+                    <a href="javascript:void(0);" class="share-btn share-wechat">
+                        <i class="fab fa-weixin"></i> 微信
+                    </a>
+                    <a href="https://twitter.com/share" target="_blank" class="share-btn share-twitter">
+                        <i class="fab fa-twitter"></i> Twitter
+                    </a>
+                    <a href="https://linkedin.com/share" target="_blank" class="share-btn share-linkedin">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </a>
+                </div>
+            </div>
+
+            <div class="related-articles">
+                <h3>相关文章推荐</h3>
+                <div class="related-articles-grid">
+                    <div class="related-article-card">
+                        <h4><a href="blog-detail.html?article=starship-engine">星舰猛禽发动机的技术突破</a></h4>
+                        <span style="font-size: 0.9rem; color: #999;">2025-11-30</span>
+                    </div>
+                    <div class="related-article-card">
+                        <h4><a href="blog-detail.html?article=mars-isru">火星原位资源利用的技术难点</a></h4>
+                        <span style="font-size: 0.9rem; color: #999;">2025-10-12</span>
+                    </div>
+                    <div class="related-article-card">
+                        <h4><a href="blog-detail.html?article=moon-mission">星舰载人环月任务的筹备进展</a></h4>
+                        <span style="font-size: 0.9rem; color: #999;">2025-09-05</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comment-section">
+                <h3>评论区</h3>
+                <div class="comment-list">
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <img src="https://picsum.photos/id/1005/40/40" alt="用户头像"
+                                style="width: 40px; height: 40px; border-radius: 50%;">
+                            <span style="font-weight: 500; color: #333; margin-left: 10px;">火星爱好者</span>
+                            <span style="font-size: 0.8rem; color: #999; margin-left: 10px;">2025-12-21</span>
+                        </div>
+                        <div class="comment-content" style="color: #333; margin-top: 10px;">
+                            星舰的进展太让人激动了！希望有生之年能看到人类登陆火星！
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <img src="https://picsum.photos/id/1012/40/40" alt="用户头像"
+                                style="width: 40px; height: 40px; border-radius: 50%;">
+                            <span style="font-weight: 500; color: #333; margin-left: 10px;">航天工程师</span>
+                            <span style="font-size: 0.8rem; color: #999; margin-left: 10px;">2025-12-22</span>
+                        </div>
+                        <div class="comment-content" style="color: #333; margin-top: 10px;">
+                            猛禽发动机的全流量分级燃烧技术确实是革命性的，传统火箭发动机的效率根本没法比。</div>
+                    </div>
+                </div>
+
+                <div class="comment-form">
+                    <h4 style="margin-bottom: 20px; color: #333;">发表评论</h4>
+                    <div class="form-group">
+                        <label for="comment-name">姓名 *</label>
+                        <input type="text" id="comment-name" placeholder="请输入您的姓名" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="comment-email">邮箱 *</label>
+                        <input type="email" id="comment-email" placeholder="请输入您的邮箱（不会公开）" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="comment-content">评论内容 *</label>
+                        <textarea id="comment-content" placeholder="写下你的评论..." required></textarea>
+                    </div>
+                    <button type="submit">提交评论</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3 class="footer-brand">
+                    <span>Code</span><span>Blog</span>
+                </h3>
+                <p class="footer-desc">
+                    CodeBlog是专注于科技前沿与创业思维的个人博客，分享埃隆·马斯克相关的技术动态、行业见解与未来构想。
+                </p>
+                <div class="footer-social">
+                    <a href="https://github.com/elonmusk" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://weibo.com/elonmusk" target="_blank"><i class="fab fa-weibo"></i></a>
+                    <a href="https://twitter.com/elonmusk" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="https://linkedin.com/in/elonmusk" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://youtube.com/elonmusk" target="_blank"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links-wrap">
+                <h4 class="footer-title">快速导航</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="blog-list.html">博客</a></li>
+                    <li><a href="#">作品集</a></li>
+                    <li><a href="#">关于我</a></li>
+                    <li><a href="#">文章示例</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-wrap">
+                <h4 class="footer-title">快速导航</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="blog-list.html">博客</a></li>
+                    <li><a href="#">作品集</a></li>
+                    <li><a href="#">关于我</a></li>
+                    <li><a href="#">文章示例</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-wrap">
+                <h4 class="footer-title">相关资源</h4>
+                <ul class="footer-links">
+                    <li><a href="https://www.tesla.com" target="_blank">特斯拉官网</a></li>
+                    <li><a href="https://www.spacex.com" target="_blank">SpaceX官网</a></li>
+                    <li><a href="https://neuralink.com" target="_blank">Neuralink官网</a></li>
+                    <li><a href="https://www.solarcity.com" target="_blank">SolarCity官网</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>© 2026 CodeBlog 版权所有 | 网站备案号：<span>粤ICP备12345678号</span></p>
+        </div>
+    </footer>
+
+    <script>
+        hljs.highlightAll();
+    </script>
+</body>
+
+</html>
